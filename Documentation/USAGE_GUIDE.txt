@@ -1,4 +1,4 @@
-﻿# Windows AD Remote Administration Control Center — Enterprise Administration Suite
+# Windows AD Remote Administration Control Center — Enterprise Administration Suite
 ## Complete Operator Reference Manual & Architecture Guide (v2.9.0)
 **Created & Developed by Askarali Mattummal**
 
@@ -34,6 +34,7 @@
    - [H. Edit / Set Computer Description in Active Directory](#h-edit--set-computer-description-in-active-directory)
 9. [Installed Software Inventory & Silent Uninstaller](#9-installed-software-inventory--silent-uninstaller)
 10. [Remote Windows Event Log Viewer & Security Audit Hub](#10-remote-windows-event-log-viewer--security-audit-hub)
+    - [A. DFIR Incident Response & Live Forensic Triage Suite](#a-dfir-incident-response--live-forensic-triage-suite)
 11. [Remote Printers, Print Queue & Ink/Toner Level Telemetry](#11-remote-printers-print-queue--inktoner-level-telemetry)
 12. [Per-User Printing Report & Fleet Consumption Analytics Studio](#12-per-user-printing-report--fleet-consumption-analytics-studio)
 13. [Active Directory User Profile Inspector & Attribute Editor](#13-active-directory-user-profile-inspector--attribute-editor)
@@ -58,6 +59,7 @@
     - [G. Remote Desktop Wallpaper Changer & Manager](#g-remote-desktop-wallpaper-changer--manager)
     - [H. Remote Screen Saver Configuration](#h-remote-screen-saver-configuration)
     - [I. Windows Win32 Long Path Support Manager](#i-windows-win32-long-path-support-manager)
+    - [J. GPO Baseline Studio (Automated Security Policy Importer & Exporter)](#j-gpo-baseline-studio-automated-security-policy-importer--exporter)
 18. [Inactivity & Idle Monitor Agent (Enterprise Feature)](#18-inactivity--idle-monitor-agent-enterprise-feature)
 19. [Network Diagnostics & Connectivity Tools](#19-network-diagnostics--connectivity-tools)
     - [A. Ping Host & Latency Query](#a-ping-host--latency-query)
@@ -212,7 +214,10 @@ Both Single and Bulk context menus feature an embedded **Fast Action Search Box*
 | **🌐 DC & DNS Troubleshooting** *(DCs Only)* | 🧹 Clear DNS Client Resolver Cache | 🟢 Emerald Green | Flushes the local DNS client resolver cache. |
 | **🌐 DC & DNS Troubleshooting** *(DCs Only)* | 🔍 Resolve DNS Name (Custom Query Host)... | 🔷 Sky Blue | Executes custom DNS name resolution lookups against the DC. |
 | **🌐 DC & DNS Troubleshooting** *(DCs Only)* | 📡 Ping 8.8.8.8 (External DNS Reachability Test) | 🟣 Royal Purple | Verifies external internet WAN gateway connectivity from the server. |
+| **🛡️ Server Security & Compliance** *(Servers / DCs)* | 📜 GPO Baseline Studio (Importer & Exporter)... | 🔷 Sky Blue | Opens the security baseline studio to audit, import, customize, and export Group Policy hardening templates and deployment scripts. |
+| **🛡️ Server Security & Compliance** *(Servers / DCs)* | 🚨 DFIR Incident Response & Live Forensic Triage... | 🔴 Crimson Red | Performs rapid live forensic acquisition (Defender exclusions, malware detections, USB history, persistence, PowerShell history) with emergency containment. |
 | **📊 Diagnostics & Health** | 📈 Live Performance & Hardware Monitor (Real-Time) | 🟢 Emerald Green | Real-time CPU, RAM, Network, and Disk graphs with deep history view. |
+| **📊 Diagnostics & Health** | 🚨 DFIR Incident Response & Live Forensic Triage... | 🔴 Crimson Red | Acquires live security forensic artifacts and provides 1-click host containment and CSV evidence export. |
 | **📊 Diagnostics & Health** | 📋 Remote Windows Event Logs (System & App) | 🟡 Amber Gold | High-speed reverse streaming event log viewer with 35+ presets. |
 | **📊 Diagnostics & Health** | 📜 Group Policy & GPUpdate Event Logs | 🌊 Dark Teal | Scopes event viewer directly to Group Policy processing events. |
 | **📊 Diagnostics & Health** | 🔋 Laptop Battery & Power Health... | 🟢 Emerald Green | Battery charge level, health/wear percentage, cycle count, and AC state. |
@@ -254,6 +259,8 @@ Both Single and Bulk context menus feature an embedded **Fast Action Search Box*
 | **🛠️ Customization, Automation & Deploy** | 🚀 Deploy / 🛑 Uninstall Inactivity Agent | 🟢 Emerald / 🔴 Red | Installs or removes the lightweight presence monitoring agent. |
 | **⚡ Security & Power Control** | 🔐 BitLocker Recovery Keys & Drive Encryption... | 🟡 Amber Gold | Queries Active Directory for backed-up BitLocker recovery keys and status. |
 | **⚡ Security & Power Control** | 🔑 LAPS Local Administrator Password... | 🟢 Emerald Green | Decrypts managed LAPS password, shows expiration countdown, rotate now. |
+| **⚡ Security & Power Control** | 📜 GPO Baseline Studio (Importer & Exporter)... | 🔷 Sky Blue | Opens the security baseline studio to build, import, customize, and export DISA STIG / CIS Group Policy baselines or standalone PowerShell hardening scripts. |
+| **⚡ Security & Power Control** | 🚨 DFIR Incident Response & Live Forensic Triage... | 🔴 Crimson Red | Collects Defender exclusions, threat detections, USB history, persistence events, and PowerShell command history with emergency quarantine controls. |
 | **⚡ Security & Power Control** | 🧹 Deep Temp Clean (Temp, Recent, Prefetch) | 🟡 Amber Gold | 4-path automated disk cleanup with total freed megabytes reporting. |
 | **⚡ Security & Power Control** | 🔒 Remote Workstation Lock & Unlock Controller | 🔴 Crimson Red | Interactively locks or unlocks workstation input controls and display. |
 | **⚡ Security & Power Control** | 🔒 Instant Lock Workstation Screen | 🌹 Dark Rose | Immediately locks the physical screen without session termination. |
@@ -291,6 +298,7 @@ When selecting multiple computers in the inventory grid (via Shift + Click, Ctrl
 | **Security & Power** | 🔄 Restart Computers (Bulk) | 🌹 Dark Rose | Concurrently reboots all selected machines with countdown alerts. |
 | **Security & Power** | 🛑 Shutdown Computers (Bulk) | 🔴 Crimson Red | Concurrently powers off all selected machines with countdown alerts. |
 | **Security & Power** | ⏰ Schedule Power Action (Bulk)... | 🟣 Royal Purple | Schedules future restart, shutdown, or lock actions across selected PCs. |
+| **🏛️ Multi-Server Administration** *(When DCs Selected)* | 📜 GPO Baseline Studio (STIG / CIS Engine)... | 🔷 Sky Blue | Opens the security baseline studio to build, import, and export GPMC Backup Bundles, Registry.pol, GptTmpl.inf, or PowerShell deployment scripts. |
 
 ---
 
@@ -550,6 +558,34 @@ Click **📋 Events** on the toolbar or right-click any workstation -> **📊 Di
   - Single-click action buttons for urgent investigations: 🔴 Errors, 🔒 Lockouts, 👤 Users, 👥 Groups, 📁 File Shares, 🔑 LAPS, 📜 GPUpdate, 💥 BSOD, 🔄 Reboots.
 - **Export & Detail Inspection**:
   - Inspect structured entity metadata in the details panel and click **📊 Export CSV** to export audit records.
+
+#### A. DFIR Incident Response & Live Forensic Triage Suite
+
+**What It Does:**
+The **DFIR Incident Response & Live Forensic Triage Suite** performs rapid, agentless live security triage on any Windows workstation or server without interrupting the user or requiring a Remote Desktop session. Within seconds, it collects key forensic artifacts needed to investigate suspected malware, unauthorized USB usage, defense evasion, or suspicious persistence.
+
+- **How to Access:**
+  - Right-click any computer -> **📊 Diagnostics & Health** -> **🚨 DFIR Incident Response & Live Forensic Triage...**
+  - Right-click any computer -> **⚡ Security & Power Control** -> **🚨 DFIR Incident Response & Live Forensic Triage...**
+  - Right-click a Domain Controller or server -> **🏛️ AD Server Management** -> **🛡️ Server Security & Compliance** -> **🚨 DFIR Incident Response & Live Forensic Triage...**
+- **Toolbar Controls:**
+  - **Target Host Box:** Displays the target hostname or IP address (editable to pivot immediately to another host).
+  - **🔍 Collect Forensics:** Runs or refreshes live forensic artifact acquisition across all 5 security domains.
+  - **🔒 Emergency Quarantine:** Prompts for confirmation and executes immediate session containment—terminating all active and disconnected user/Remote Desktop sessions and locking the interactive console screen (see details below).
+  - **📄 Export CSV:** Exports all collected findings into a timestamped CSV report under `Documents\Windows AD RACC Reports\DFIR Triage\` and prompts to open it.
+- **What Happens When You Click 🔒 Emergency Quarantine:**
+  1. **Terminates All User & RDP Sessions:** Immediately disconnects and ends every active and disconnected user or Remote Desktop session on the target computer (while leaving background Windows system services untouched). Any unsaved open work inside those user sessions will be closed.
+  2. **Locks the Console Screen:** Locks the local interactive workstation screen to prevent physical or unauthorized local access.
+  3. **Important Limitation (Network Remains Connected):** Emergency Quarantine isolates **user sessions**, not the network interface—it does **not** disable Ethernet/Wi-Fi or add Windows Firewall rules. This allows you to keep collecting forensic evidence or run additional admin actions. If full network isolation is required for an active malware outbreak, export your CSV evidence first and then **disable the network adapter**, **block/unplug the switch port**, or **Shut Down** the machine.
+- **Interactive 5-Domain KPI Filter Tiles:**
+  - **🛡️ EXCLUSIONS (`CRITICAL`):** Lists Windows Defender folder and process exclusions (used by attackers to hide payloads from antivirus scanning).
+  - **☣️ THREATS (`CRITICAL`):** Pulls the latest 25 active and quarantined Windows Defender malware detections with timestamps, threat names, and affected paths.
+  - **💾 USB DRIVES (`HIGH`):** Reads historical USB storage device insertions (`USBSTOR`), showing friendly drive names, hardware IDs, and device serial numbers.
+  - **⚡ PERSISTENCE (`HIGH` / `CRITICAL`):** Flags newly installed Windows services (System Event ID `7045` — `HIGH`) and Security Audit Log clearances (Security Event ID `1102` — `CRITICAL`). Authorized ADRC companion services (`ADRC_IdleAgent` and `ADRC_MonitorCoordinator` installed in protected ADRC folders) are automatically excluded so they do not create false `HIGH` persistence alerts.
+  - **⌨️ COMMANDS (`INFO`):** Displays the most recent 20 interactive PowerShell console history commands (`ConsoleHost_history.txt`).
+  - *Tip:* Click any KPI tile to filter the artifact table to that category; click the same tile again to show all findings.
+- **Raw Evidence Inspector:** Selecting any row displays the full category, severity, timestamp, finding description, and raw evidence snippet in the bottom panel.
+- **Practical Use Case:** When a helpdesk alert or antivirus warning points to a suspicious endpoint, open **DFIR Incident Response & Live Forensic Triage** to confirm in one view whether Defender exclusions were added, what malware triggered, whether an unauthorized USB flash drive was inserted, or whether an unknown service was installed—and click **🔒 Emergency Quarantine** to isolate the session if compromise is confirmed.
 
 ---
 
@@ -828,6 +864,98 @@ Right-click any computer (or bulk select) -> **📁 Files & Shared Folders** -> 
 - **PowerShell Script Generator & Clipboard Copy**: One-click copying of verification and enablement scripts for administrative record-keeping or manual scripting.
 - **Testing & Safety Guidance**: Provides recommendations for safe automated script testing (such as keeping dry-run testing modes enabled) and outlines reboot requirements for background services.
 
+#### J. GPO Baseline Studio (Automated Security Policy Importer & Exporter)
+
+**What It Does:**
+**GPO Baseline Studio** is a standalone security hardening and Group Policy builder integrated into your admin console. Instead of manually searching through hundreds of Group Policy settings or registry paths, it gives you curated, industry-standard security baselines mapped to **DISA STIG**, **CIS Level 1**, **NIST 800-53**, and **MITRE ATT&CK** controls that you can inspect, customize, import, and export as **GPMC-ready Group Policy packages** or **standalone PowerShell deployment scripts**.
+
+> **Important Note on How It Works:** Opening GPO Baseline Studio does **not** automatically modify any workstation, server, or Domain Controller. It acts as an offline policy designer and package generator on your admin PC until you export and apply the generated GPO bundle or deployment script.
+
+---
+
+##### 1. How to Open & Which Devices Are Supported
+
+You can launch **GPO Baseline Studio** from multiple places in the right-click menu:
+- **From Any Computer (Workstation or Server):** Right-click any computer -> **⚡ Security & Power Control** -> **📜 GPO Baseline Studio (Importer & Exporter)...**
+- **From a Domain Controller / Server:** Right-click a Domain Controller or server -> **🏛️ AD Server Management** -> **🛡️ Server Security & Compliance** -> **📜 GPO Baseline Studio (Importer & Exporter)...**
+- **From Bulk Selection or Quick Search:** Type `gpo` or `baseline` in the right-click **Fast Action Search Box** on any single or multi-device selection.
+
+**Why It Appears on All Devices & Which Devices Each Export Targets:**
+Although Group Policy backups are imported on a **Domain Controller** (using Group Policy Management Console), the security controls inside GPO Baseline Studio apply to **both Windows workstations and Windows servers**:
+- **Domain-Wide Deployment (Domain Controllers, Member Servers & All Domain Workstations):** Export a **GPMC Backup Bundle**, **`Registry.pol`**, or **`GptTmpl.inf`**, import it into **Group Policy Management (`gpmc.msc`)** on a Domain Controller (or RSAT admin workstation), and link the GPO to your **Workstations OU**, **Servers OU**, or **Domain Controllers OU**. Active Directory then enforces the policy across every computer in that OU.
+- **Individual Workstation or Standalone Server Hardening:** Export a **Deployment Script** (`.ps1`) or run single PowerShell enforcement commands directly on an individual Windows 10/11 PC or Windows Server (domain-joined or standalone workgroup) with Administrator privileges.
+
+---
+
+##### 2. Complete Window Reference (Every Menu, Button & Panel Explained)
+
+###### A. Top Toolbar Controls
+| Control / Button | Purpose & Capability | When to Use |
+| :--- | :--- | :--- |
+| **Baseline Profile** *(Dropdown)* | Switches between 4 built-in baseline templates: **🛡️ DISA STIG & CIS Level 1 (All-in-One)** (22 core controls), **🏛️ Domain Controller Tier-0 Baseline** (22 core controls + LDAP Signing/Channel Binding, Kerberos AES128/256, and Kerberos Pre-Auth Auditing), **💻 Ransomware & Credential Dumping Defense** (13 high-impact anti-ransomware controls), and **🧪 Custom / Empty Scratchpad** (blank workspace). | Pick the profile matching your target tier (general fleet, Domain Controllers, or rapid ransomware defense). |
+| **📂 Open / Import File...** | Opens an existing **`Registry.pol`**, **`GptTmpl.inf`**, or GPMC **`Backup.xml`** file from disk and parses its settings into the grid for inspection or editing. | Audit an existing GPO backup, inspect third-party security templates, or merge rules before re-exporting. |
+| **💾 Export Registry.pol** | Packages all checked (**Enforce**) rules into a standard Microsoft binary **`Registry.pol`** Administrative Template file. | When updating an existing GPO's `Machine\Registry.pol` file directly or importing registry policy data. |
+| **📜 Export GptTmpl.inf** | Exports all checked (**Enforce**) rules into a standard Microsoft Security Template (**`GptTmpl.inf`**) compatible with `secedit` and GPO Security Settings. | When deploying via `secedit /configure` or importing into a GPO's Security Settings node. |
+| **📦 Export GPMC Backup Bundle** | Generates a complete, ready-to-import Group Policy Management Console backup folder (containing a unique GUID folder, **`Backup.xml`**, **`Registry.pol`**, and **`GptTmpl.inf`**) saved under `Documents\Windows AD RACC Reports\GPO Baselines\`. | **Recommended for Domain Admins:** Use this to import a complete GPO straight into `gpmc.msc` on your Domain Controller. |
+| **⚡ Deployment Script** | Generates an automated, administrator-checked PowerShell deployment script containing all checked (**Enforce**) policies followed by `gpupdate /force`, with **📋 Copy to Clipboard** and **💾 Save to .ps1 File...** buttons. | When applying policies directly to individual PCs, test VMs, workgroup servers, or deploying via **Silent Software / Script Deployer**. |
+
+###### B. KPI Summary Cards
+- **📜 POLICIES:** Shows total rules loaded in the active profile and how many are currently checked (`Enforced`).
+- **🚨 CRITICAL:** Count of checked **Critical** controls (protections against credential theft and legacy protocol exploits).
+- **🛡️ HIGH:** Count of checked **High** severity recommended hardening controls.
+- **➕ CUSTOM:** Count of custom organization rules you added during this session.
+- **🏛️ STANDARDS:** Displays the regulatory and compliance frameworks mapped (**DISA STIG / CIS / NIST 800-53**).
+
+###### C. Search, Category Filter & Batch Selection Bar
+| Control / Button | Purpose & Capability |
+| :--- | :--- |
+| **Search Box** | Filters visible rules instantly as you type by policy name, registry path, value name, compliance standard, or description. |
+| **Category Dropdown** | Filters policies by area: **All Categories**, **Credential Protection**, **Network & Protocol Security**, **Audit & Visibility**, **System Hardening**, **Domain Controller Tier-0**, or **Office & Endpoint Hardening**. |
+| **Select All** | Checks the **Enforce** checkbox on every currently filtered policy. |
+| **Deselect All** | Unchecks the **Enforce** checkbox on every currently filtered policy so you can hand-pick only specific settings. |
+| **Select Critical Only** | Automatically checks only **CRITICAL** severity controls and unchecks High/Medium items for minimal-risk emergency hardening. |
+| **➕ Add Custom Rule...** | Opens a dialog to append your own custom registry policy (**Policy Display Name**, **Registry Subkey Path** under `HKLM`, **Value Name**, **Type** `REG_DWORD` or `REG_SZ`, **Value Data**, and **Category**). |
+| **🔄 Reset** | Reloads the currently selected Baseline Profile and restores default selections. |
+
+###### D. Policy Grid & Bottom Inspector Panels
+- **Policy Table Columns:** Displays **Enforce** (include in export), **Level** (`CRITICAL`, `HIGH`, `MEDIUM`), **Category**, **Policy Setting & Name**, **Compliance Standard** (DISA STIG / CIS / MITRE ID), **Registry Value**, **Enforced Value**, and **Registry Subkey Path**.
+- **Bottom-Left Specification Panel:** Clicking any row displays its full technical summary—**Category**, **Registry Path**, **Type & Enforced Value**, **Severity**, **Operational Rationale** (how the setting protects systems), and **Vulnerability Mitigated** (such as EternalBlue/WannaCry for SMBv1 or LSASS memory dumping for `RunAsPPL`).
+- **Bottom-Right `⚡ Instant SecEdit / PowerShell Line` Panel & `📋 Copy` Button:** Shows three distinct reference blocks for the highlighted rule:
+  1. **`# SecEdit Security Template Line`** (`MACHINE\...=4,0` format) — Designed for pasting into `.inf` Security Templates. **Do not paste this line into PowerShell.**
+  2. **`# PowerShell Enforcement Command`** (`Set-ItemProperty ...`) — Run only this command inside an **elevated (Run as Administrator) PowerShell** window to enforce that single rule locally.
+  3. **`# Verification Query`** — Run this read-only PowerShell command to check whether the setting is already enabled or disabled on a machine.
+
+---
+
+##### 3. Step-by-Step Implementation Guide
+
+###### Method 1: Domain-Wide Deployment via Domain Controller & GPMC *(Recommended for All Workstations & Servers)*
+1. Open **GPO Baseline Studio** from any device or Domain Controller menu.
+2. Choose a **Baseline Profile** (e.g., **DISA STIG & CIS Level 1** for general workstations/servers, or **Domain Controller Tier-0 Baseline** for DCs).
+3. Review the rules, uncheck any settings that conflict with legacy applications, or click **Select Critical Only** for a conservative baseline.
+4. Click **📦 Export GPMC Backup Bundle** and note the saved folder inside `Documents\Windows AD RACC Reports\GPO Baselines\`.
+5. Copy that backup folder to your **Domain Controller** (or open **Group Policy Management (`gpmc.msc`)** from a management PC with RSAT).
+6. In `gpmc.msc`, right-click **Group Policy Objects** -> **New** (e.g., `Enterprise Security Baseline - STIG CIS`).
+7. Right-click the new GPO -> **Import Settings...** -> browse to your **GPMC Backup Bundle** folder and complete the wizard.
+8. **Pilot First:** Link the new GPO to a **Test OU** containing 1–2 test computers, run **🔄 Force Remote GPUpdate** (Section 17.C) on those test hosts, and verify with **📊 GPResult HTML Report** (Section 17.D) that policies applied cleanly with no application breakage.
+9. Once verified, link the GPO to your production **Workstations OU**, **Servers OU**, or **Domain Controllers OU**.
+
+###### Method 2: Single / Standalone Workstation or Server Deployment *(Without Domain GPO)*
+1. Open **GPO Baseline Studio**, select your desired profile, and check only the rules you want to enforce.
+2. Click **⚡ Deployment Script** -> click **💾 Save to .ps1 File...** (e.g., `Apply_Security_Baseline.ps1`).
+3. To run locally on a machine: open **PowerShell as Administrator** (`Run as Administrator`) and execute the saved `.ps1` script.
+4. To deploy remotely from this tool: use **📦 Silent Software / Script Deployer** (Section 17.A) or **💻 Remote Console Terminal** (Section 6) against the target workstation or server.
+5. Reboot if required by kernel-level settings (such as **LSA Protected Process (`RunAsPPL`)**).
+
+---
+
+##### 4. Practical Real-World Use Cases & Safety Tips
+- **Rapid Ransomware Shielding:** Use **💻 Ransomware & Credential Dumping Defense** to quickly block SMBv1, enforce SMB signing, enable Process Creation/PowerShell logging, and restrict Office internet macros across workstations.
+- **Domain Controller Tier-0 Hardening:** Switch to **🏛️ Domain Controller Tier-0 Baseline** when preparing a dedicated GPO for the **Domain Controllers OU** to enforce LDAP signing/channel binding and AES Kerberos encryption.
+- **Existing GPO Compliance Audit:** Click **📂 Open / Import File...** and load a `Registry.pol` or `GptTmpl.inf` exported from an old GPO to review every configured registry control in plain English.
+- **Testing Individual Commands Safely:** When using the bottom-right **Copy** box, always run PowerShell as **Administrator** (standard PowerShell cannot write to `HKLM`) and copy only the **`# PowerShell Enforcement Command`** or **`# Verification Query`** lines—never the `MACHINE\...` SecEdit line.
+- **Legacy Compatibility Caution:** Always test in a **Pilot OU** before linking domain-wide. Strict controls such as **Disable SMBv1**, **Restrict NTLM (NTLMv2 Only)**, and **LDAP Channel Binding** can block older legacy network printers, scanners, or NAS devices that do not support modern protocols.
+
 ---
 
 ### 18. Inactivity & Idle Monitor Agent (Enterprise Feature)
@@ -890,7 +1018,10 @@ Right-click any computer -> **🌐 Network & Connectivity** -> **🌐 Flush Remo
 
 #### E. One-Click Network Repair & Reset
 Right-click any computer -> **🌐 Network & Connectivity** -> **⚡ One-Click Network Repair & Reset...**.
-- Sequentially executes IP release/renew, DNS cache flush, Winsock catalog reset, and network adapter refresh in one automated action.
+- **Pre-Run Option Review (`Start Repair`)**: Opening the window prepares the 8-step checklist without immediately launching changes, allowing operators to review or enable optional steps before clicking **Start Repair** (subsequent runs show **Re-run Repair**).
+- **Safe Remote Repair Sequence**: Automatically flushes and re-registers DNS names, clears ARP and NetBIOS caches, resets the Winsock catalog, and refreshes IP, gateway, and DNS settings via DHCP lease release/renewal when DHCP is active.
+- **Static IP & Connectivity Protection**: Automatically checks the primary network adapter and skips DHCP release/renewal on statically addressed machines, protecting existing static IP, gateway, and DNS settings during repair.
+- **Optional Adapter Restart & Deep TCP/IP Stack Reset**: Both **Include Adapter Restart** and **Include Deep TCP/IP Stack Reset** are disabled by default in safe remote mode to avoid unnecessary connection drops; operators can enable either option before clicking **Start Repair** (or **Re-run Repair**) when deeper driver cycling or a full transport stack reset (with automatic static IP backup/restore) is needed.
 
 #### F. Enable Remote ICMP Ping Echo (Windows Firewall)
 Right-click any computer -> **🌐 Network & Connectivity** -> **📶 Enable Remote ICMP Ping Echo (Windows Firewall)...**.
@@ -924,6 +1055,7 @@ When selecting an Active Directory Domain Controller or DNS Server, a specialize
 - **🧹 Clear DNS Client Resolver Cache**: Flushes the local DNS client resolver cache.
 - **🔍 Resolve DNS Name (Custom Query Host)...**: Executes custom DNS name resolution queries against the server.
 - **📡 Ping 8.8.8.8 (External DNS Reachability Test)**: Verifies external WAN internet gateway reachability from the server.
+- **📜 Server Security & Compliance ▸ GPO Baseline Studio (Importer & Exporter)...**: Opens **GPO Baseline Studio** with Domain Controller Tier-0 and DISA STIG / CIS baselines ready for GPMC export (see [Section 17.J](#j-gpo-baseline-studio-automated-security-policy-importer--exporter)).
 
 ---
 
