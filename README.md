@@ -1,8 +1,8 @@
 ﻿# ⚡ Windows AD Remote Administration Control Center — Enterprise Remote Control & Administration Suite
 
 <p align="center">
-  <a href="https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases"><img src="https://img.shields.io/badge/Latest%20Release-v3.1.0-0078D6?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release v3.0.0"></a>
-  <a href="Documentation/Release_Notes/Main_Application/CHANGELOG.md"><img src="https://img.shields.io/badge/Release%20Notes-v3.0.0%20Enterprise-10b981?style=for-the-badge" alt="Release Notes v3.0.0 Enterprise"></a>
+  <a href="https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases"><img src="https://img.shields.io/badge/Latest%20Release-v3.1.0-0078D6?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release v3.1.0"></a>
+  <a href="Documentation/Release_Notes/Main_Application/CHANGELOG.md"><img src="https://img.shields.io/badge/Release%20Notes-v3.1.0%20Enterprise-10b981?style=for-the-badge" alt="Release Notes v3.1.0 Enterprise"></a>
   <a href="Documentation/LICENSE"><img src="https://img.shields.io/badge/License-Freeware%20(EULA)-green?style=for-the-badge" alt="License: Freeware (EULA)"></a>
 </p>
 
@@ -114,7 +114,7 @@ After colleagues and fellow sysadmin friends used the tool and experienced how m
 
 > [!IMPORTANT]
 > The **only official and authentic release source** for this project is:  
-> * **Official Enterprise Release**: **Version 3.0.0** — featuring the **Multi-DC Health & Replication Command Center**, **Centralized IT Hardware & Workstation Inventory Report**, **Multi-Monitor & Windows License Detection**, **Advanced Multi-Target Ping Studio**, **Dedicated Network Monitor User Guide**, **two-tab cache-first User Guide & Release Notes**, companion modules (**ADRC_IdleAgent v1.2.0**, **ADRC_MonitorCoordinator v1.0.1**, **ADRC_DiskScanner v1.0.0**), and expanded security & remote power tools.
+> * **Official Enterprise Release**: **Version 3.1.0** — **Enterprise Maintenance & Reliability Release** delivering persistent dashboard column filters, improved distributed consensus accuracy, faster non-blocking dashboard loading, enhanced Windows service monitoring alerts, and companion modules (**ADRC_IdleAgent v1.2.0**, **ADRC_MonitorCoordinator v1.1.0**, **ADRC_DiskScanner v1.0.0**), built on the **v3.0.0 Enterprise** platform (Multi-DC Health & Replication Command Center, IT Hardware & Workstation Inventory Report, 5-Stage RPC/WMI Diagnostics, Multi-Target Ping Studio, and AD Assessment Studio).
 > * **Publisher & Authenticode Verification**: All public release builds carry consistent publisher metadata (`Askarali Mattummal`) and are designed for post-build SHA-256 Authenticode code signing with trusted timestamping alongside `CHECKSUMS.txt` SHA-256 verification. Always download only from official GitHub Releases.
 > * **Do not trust unofficial copies**: If downloaded from third-party sites, file-sharing platforms, or re-hosted mirrors, the author assumes no responsibility for modified, corrupted, or repackaged binaries.
 > * **Integrity Check**: Always verify the official release SHA-256 checksums provided in `CHECKSUMS.txt`.
@@ -134,14 +134,15 @@ Track live community adoption, repository engagement, and exact download counts 
 | :--- | :--- | :--- |
 | **👀 Page Views (Today / Total)** | [![Traffic Analytics](https://img.shields.io/badge/Live%20Traffic-View%20Hits.sh%20Analytics-6366f1?style=for-the-badge&logo=googleanalytics&logoColor=white)](https://hits.sh/github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/) | Counts every repository page visit (including repeat visits) in real time; live counter badge is displayed at the top of this page. |
 | **📥 All Releases Combined** | [![Total Downloads](https://img.shields.io/github/downloads/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/total?style=for-the-badge&logo=github&logoColor=white&label=Total%20Downloads&color=0078D6)](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases) | Cumulative downloads across all published release binaries, installers, and verification packages. |
-| **🚀 Latest Release (`v3.0.0`)** | [![Latest Downloads](https://img.shields.io/github/downloads/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/latest/total?style=for-the-badge&logo=github&logoColor=white&label=Latest%20Downloads&color=10b981)](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/latest) | Automatically tracks downloads for the newest official GitHub release. |
+| **🚀 Latest Release (`v3.1.0`)** | [![Latest Downloads](https://img.shields.io/github/downloads/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/latest/total?style=for-the-badge&logo=github&logoColor=white&label=Latest%20Downloads&color=10b981)](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/latest) | Automatically tracks downloads for the newest official GitHub release. |
 | **📅 Latest Release Date** | [![Release Date](https://img.shields.io/github/release-date/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center?style=for-the-badge&logo=github&logoColor=white&label=Released&color=0ea5e9)](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/latest) | Publication timestamp of the latest official public release. |
 | **📦 Repository Footprint** | [![Repo Size](https://img.shields.io/github/repo-size/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center?style=for-the-badge&logo=git&logoColor=white&label=Repo%20Size&color=475569)](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center) | Total size of the public distribution repository including tools, scripts, and visual documentation. |
 
 #### 📦 Per-Version Release Download Counts
 | Version | Release Date | Edition / Milestone | Live Download Count | Release Page |
 | :--- | :--- | :--- | :--- | :--- |
-| **v3.0.0** | 26 Nov 2026 | Enterprise Release *(Latest)* | [![v3.0.0 Downloads](https://img.shields.io/github/downloads/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/v3.0.0/total?style=for-the-badge&label=v3.0.0&color=10b981)](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/tag/v3.0.0) | [View v3.0.0 Release](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/tag/v3.0.0) |
+| **v3.1.0** | 30 Nov 2026 | Enterprise Release *(Latest)* | [![v3.1.0 Downloads](https://img.shields.io/github/downloads/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/v3.1.0/total?style=for-the-badge&label=v3.1.0&color=10b981)](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/tag/v3.1.0) | [View v3.1.0 Release](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/tag/v3.1.0) |
+| **v3.0.0** | 26 Nov 2026 | Enterprise Release | [![v3.0.0 Downloads](https://img.shields.io/github/downloads/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/v3.0.0/total?style=for-the-badge&label=v3.0.0&color=0078D6)](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/tag/v3.0.0) | [View v3.0.0 Release](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/tag/v3.0.0) |
 | **v2.9.0** | 29 Oct 2026 | Enterprise Release | [![v2.9.0 Downloads](https://img.shields.io/github/downloads/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/v2.9.0/total?style=for-the-badge&label=v2.9.0&color=0078D6)](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/tag/v2.9.0) | [View v2.9.0 Release](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/tag/v2.9.0) |
 | **v2.8.0** | 13 Oct 2026 | Enterprise Release | [![v2.8.0 Downloads](https://img.shields.io/github/downloads/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/v2.8.0/total?style=for-the-badge&label=v2.8.0&color=0078D6)](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/tag/v2.8.0) | [View v2.8.0 Release](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/tag/v2.8.0) |
 | **v2.7.0** | 02 Oct 2026 | Enterprise Release | [![v2.7.0 Downloads](https://img.shields.io/github/downloads/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/v2.7.0/total?style=for-the-badge&label=v2.7.0&color=0078D6)](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/tag/v2.7.0) | [View v2.7.0 Release](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases/tag/v2.7.0) |
@@ -1142,10 +1143,10 @@ Accessed via the Network Monitoring module (`Ctrl+Shift+M`) or top administrativ
 
 ```text
 Windows_AD_Remote_Administration_Control_Center/
-├── Windows AD Remote Admin Control Center v3.0.0.exe   # Standalone portable Windows executable (~6.5 MB)
+├── Windows AD Remote Admin Control Center v3.1.0.exe   # Standalone portable Windows executable (~6.5 MB)
 ├── Run_AD_Remote_Control.bat           # 1-Click launcher script (auto-launches versioned exe)
 ├── README.md                          # Complete project documentation & quick start
-├── VERSION.txt                        # Release version metadata (3.0.0)
+├── VERSION.txt                        # Release version metadata (3.1.0)
 ├── CHECKSUMS.txt                      # Official SHA-256 integrity checksums
 ├── Documentation/                     # Complete administrative documentation suite
 │   ├── USAGE_GUIDE.md                 # In-depth operator reference manual & GPO guide
@@ -1154,11 +1155,11 @@ Windows_AD_Remote_Administration_Control_Center/
 │   ├── NETWORK_MONITOR_GUIDE.txt      # Plain text copy of the Network Monitor guide
 │   ├── CHANGELOG.md                   # Detailed version release notes & history
 │   ├── CHANGELOG.txt                  # Plain text copy of release notes
-│   ├── Release_Notes/                 # Per-module release notes (Main App v3.0.0, Idle Agent v1.2.0, Coordinator v1.0.1, Disk Scanner v1.0.0)
+│   ├── Release_Notes/                 # Per-module release notes (Main App v3.1.0, Idle Agent v1.2.0, Coordinator v1.1.0, Disk Scanner v1.0.0)
 │   └── LICENSE                        # Freeware License & EULA (All Rights Reserved)
 ├── Tools/                             # Auxiliary administrative tools
 │   ├── ADRC_IdleAgent.exe             # Endpoint inactivity and presence monitoring agent (v1.2.0)
-│   ├── ADRC_MonitorCoordinator.exe    # 24/7 background network monitoring coordinator service (v1.0.1)
+│   ├── ADRC_MonitorCoordinator.exe    # 24/7 background network monitoring coordinator service (v1.1.0)
 │   └── ADRC_DiskScanner.exe           # High-speed standalone disk usage scanner companion (v1.0.0)
 ├── PS Scripts/                        # Domain & endpoint configuration scripts
 │   ├── Configure_Endpoint_GPO.ps1     # Automated endpoint GPO & firewall configuration script
@@ -1174,10 +1175,10 @@ Windows_AD_Remote_Administration_Control_Center/
 ## 🚀 How to Run
 
 ### Option 1: Standalone Portable Executable
-Download the latest `Windows AD Remote Admin Control Center v3.0.0.exe` from [GitHub Releases](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases).  
-Right-click `Windows AD Remote Admin Control Center v3.0.0.exe` and select **Run as Administrator** (using an authorized Domain Administrator account):
+Download the latest `Windows AD Remote Admin Control Center v3.1.0.exe` from [GitHub Releases](https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases).  
+Right-click `Windows AD Remote Admin Control Center v3.1.0.exe` and select **Run as Administrator** (using an authorized Domain Administrator account):
 ```cmd
-"Windows AD Remote Admin Control Center v3.0.0.exe"
+"Windows AD Remote Admin Control Center v3.1.0.exe"
 ```
 
 ### Option 2: 1-Click Convenience Launcher
