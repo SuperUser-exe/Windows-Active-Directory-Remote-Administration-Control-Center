@@ -1,7 +1,7 @@
 ﻿# ⚡ Windows AD Remote Administration Control Center — Enterprise Remote Control & Administration Suite
 
 <p align="center">
-  <a href="https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases"><img src="https://img.shields.io/badge/Latest%20Release-v3.0.0-0078D6?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release v3.0.0"></a>
+  <a href="https://github.com/SuperUser-exe/Windows-Active-Directory-Remote-Administration-Control-Center/releases"><img src="https://img.shields.io/badge/Latest%20Release-v3.1.0-0078D6?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release v3.0.0"></a>
   <a href="Documentation/Release_Notes/Main_Application/CHANGELOG.md"><img src="https://img.shields.io/badge/Release%20Notes-v3.0.0%20Enterprise-10b981?style=for-the-badge" alt="Release Notes v3.0.0 Enterprise"></a>
   <a href="Documentation/LICENSE"><img src="https://img.shields.io/badge/License-Freeware%20(EULA)-green?style=for-the-badge" alt="License: Freeware (EULA)"></a>
 </p>
