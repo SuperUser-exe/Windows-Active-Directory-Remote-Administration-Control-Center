@@ -3,6 +3,24 @@
 
 All notable changes and upgrades to **Windows AD Remote Administration Control Center** are documented in this file.
 
+## 🏷️ Version 3.1.0 – Enterprise Maintenance & Reliability Release
+
+**Release Date:** 30 November 2026
+
+#### Improvements
+- **Persistent Dashboard Filters** – Automatically saves and restores user-specific column filters across application restarts.
+
+#### Fixes
+- **Distributed Consensus Accuracy** – Fixed incident threshold detection, independent coordinator alerting, and suppressed recovery notifications.
+- **Faster Dashboard Loading** – Improved device loading, background synchronization, and non-blocking dialogs.
+- **Accurate Recovery Reporting** – Corrected coordinator availability counts and recovery notifications.
+- **Windows Service Monitoring** – Fixed missing incidents and WhatsApp alerts when monitored services stop.
+- **Normal Monitoring Alerts** – Corrected outage and reminder wording to show standard probe counts.
+- **Dashboard Performance** – Eliminated intermittent UI freezes and stuttering during live network scans.
+- **Incident Management & Permissions** – Fixed multi-coordinator incident acknowledgement/resolution and monitoring folder permission maintenance.
+
+---
+
 ## 🏷️ Version 3.0.0 – Enterprise Fleet Command, IT Inventory & Multi-Coordinator Suite
 
 **Release Date:** 26 November 2026

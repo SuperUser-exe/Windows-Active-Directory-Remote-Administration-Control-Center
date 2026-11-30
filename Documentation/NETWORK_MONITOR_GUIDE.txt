@@ -874,13 +874,44 @@ Each coordinator publishes its latest results, incidents and a heartbeat on its 
 
 #### Consensus OFF vs ON
 
-| | Consensus OFF | Consensus ON (All Coordinators Down) |
-| :--- | :--- | :--- |
-| Who decides | Each coordinator on its own | All active assigned coordinators together |
-| Incident & alert | Raised by the first coordinator that confirms; still only one shared incident and one alert | Raised only when every active coordinator reports down |
-| Real-Time re-check request | Not used | The detecting coordinator asks the others to re-check at once (waits up to 4 s) |
-| Extra time | None | About 2–3 s (Real-Time); up to about one cycle (Normal) |
-| Recovery | Resolved by the incident owner when it sees recovery | Waits until all active coordinators see the device online |
+| | Consensus OFF (Unchecked) | Consensus ON (`Any` + `Any`) | Consensus ON (`All` + `All`) |
+| :--- | :--- | :--- | :--- |
+| Who decides | Each coordinator independently | Any 1 active coordinator triggers immediately | All active assigned coordinators together |
+| Incident creation | Immediate on first confirming coordinator (1 shared incident) | Immediate on first confirming coordinator (1 shared incident) | Created only after every active coordinator confirms down |
+| WhatsApp alert | Sent immediately on incident creation | Sent immediately on incident creation | Sent only after every active coordinator confirms down |
+| Total outage escalation | Sends `TOTAL FLEET OUTAGE` if all nodes later fail | Sends `TOTAL FLEET OUTAGE` if all nodes later fail | Initial alert is already `TOTAL FLEET OUTAGE` |
+| Real-Time re-check request | Not used | Not waited on (`Any` triggers immediately) | Detecting coordinator asks peers to re-check at once (waits up to 4 s) |
+| Extra delay | None | None | About 2–3 s (Real-Time); up to about one cycle (Normal) |
+| Recovery | Resolved by incident owner when online | Resolved by incident owner when online | Waits until all active coordinators see the device online |
+
+> **Silent Audit Mode (`Any Coordinator Down` + `All Coordinators Down`):** When Incident Threshold is **Any Coordinator Down** and Notification Threshold is **All Coordinators Down**, localized failures on 1 coordinator are logged immediately in **🚨 Incidents** while WhatsApp stays silent. If the target recovers before all active coordinators fail, the incident resolves silently without sending a recovery WhatsApp message for an unalerted outage.
+
+#### Message Template Difference: Consensus OFF vs. Consensus ON (`Any` + `Any`)
+
+When multiple coordinators monitor the same device (for example `COORD-DC01`, `COORD-BR01`, and `COORD-BR02`), both **Consensus OFF** and **Consensus ON (`Any Coordinator Down` + `Any Coordinator Down`)** create an incident and dispatch a WhatsApp alert as soon as **1** coordinator fails. The difference in the WhatsApp message is the top fleet banner:
+
+**1. Consensus OFF (Unchecked) — Independent Per-Coordinator Alert:**
+```text
+🌐 MULTI-COORDINATOR FLEET STATUS
+• Consensus Mode: Disabled (Independent Per-Coordinator Alerts)
+• Fleet Status: 🟡 PARTIAL FLEET OUTAGE (2/3 Reachable • 1/3 Down)
+• Confirmed Down By: COORD-BR01
+• Still Reachable Via: COORD-DC01, COORD-BR02
+• Probing Scope: All Coordinators (Fleet-Wide) (3 Nodes: COORD-DC01, COORD-BR01, COORD-BR02)
+```
+- Uses the **`MULTI-COORDINATOR FLEET STATUS`** header and explicitly adds **`Consensus Mode: Disabled (Independent Per-Coordinator Alerts)`** so operators know the alert came from independent monitoring rather than a consensus rule.
+
+**2. Consensus ON (`Any Coordinator Down` + `Any Coordinator Down`) — Consensus Alert:**
+```text
+🌐 COORDINATOR FLEET CONSENSUS
+• Fleet Status: 🟡 PARTIAL FLEET OUTAGE (2/3 Reachable • 1/3 Down)
+• Confirmed Down By: COORD-BR01
+• Still Reachable Via: COORD-DC01, COORD-BR02
+• Probing Scope: All Coordinators (Fleet-Wide) (3 Nodes: COORD-DC01, COORD-BR01, COORD-BR02)
+```
+- Uses the **`COORDINATOR FLEET CONSENSUS`** header without the `Consensus Mode: Disabled` line, and allows you to tighten **Notification Threshold** to **All Coordinators Down** anytime without changing the overall setup.
+
+> **Recovery Message Accuracy:** Recovery notifications always report live reachable vs. unreachable counts across active coordinators (for example `3/3 Reachable • 0 Down`), and explicitly list **`Still Unreachable From:`** or **`Offline / Unavailable Coordinators:`** whenever any coordinator cannot confirm recovery or is offline.
 
 #### Unavailable, Stopped or Crashed Coordinators
 A coordinator that stops reporting must never be treated as proof that a device is down, and must never block a real outage from being detected:
@@ -1452,8 +1483,8 @@ Here are four concrete, real-world configuration templates tailored for common e
 | **13** | A **Real-Time** device over VPN, WAN or the internet raises outages that recover seconds later. | Real-Time Monitoring is designed for the local network; one lost ping plus a short burst over a slow or lossy link is not reliable. | Untick **⚡ Real-Time Monitoring** for that device and use Normal Monitoring (for example 60 s, 10 pings, 2 s timeout, 2–3 consecutive cycles). |
 | **14** | With consensus **All Coordinators Down**, a real outage is not alerted. | One assigned coordinator can still reach the device (for example over a different route), so the coordinators do not agree. | Open the device's row and check the **Probe Server / Coordinator** column or switch the **🌐 All Coordinators** selector to each coordinator. Remove coordinators that are not on the device's path from **Probe Server**, or use **Notification Threshold = Any Coordinator Down**. |
 | **15** | A Normal Monitoring device monitored by several coordinators takes up to about 3 minutes to alert. | Each coordinator trusts another coordinator's recent *Online* result until that coordinator has run its own failed check; schedules are not aligned. | Expected behaviour (see Scenario 3). For faster alerts on a local device, use Real-Time Monitoring, or assign only the coordinators that need to monitor it. |
-| **16** | A device shows **🟡 Degraded** because a service stopped, but no incident or WhatsApp alert is raised. | The device was saved with every layer green (verified baseline). For such devices, a service that reports *Stopped* or a port that stops answering without refusing the connection is shown as Degraded but does not open a new incident. A port that actively refuses connections does. The **Status Only** policy also never raises partial-failure incidents. | Check the device's **Alert Policy**. Where an alert for a stopped service is required, monitor that service's port as well, so a refused connection raises the incident. |
-| **17** | The alert says *"fewer than 5 of 100 burst packets answered"* for a Normal Monitoring device. | The alert template uses the same wording for both modes. | Informational only. Normal Monitoring devices are confirmed with the configured ping count and 2 confirmation pings (see Section E). |
+| **16** | A device shows **🟡 Degraded** because a service or port failed, and no incident or WhatsApp alert is raised. | The **Status Only** Alert Policy never raises partial-failure incidents. In addition, if a device was saved with all layers green (verified baseline), silent firewall-filtered port timeouts are treated as non-outage, whereas stopped/missing Windows services and refused/closed ports always raise an incident and alert under **Degraded Warning** or **Critical Zombie**. | Check the device's **Alert Policy**. If you want alerts for stopped services or closed ports, ensure **Degraded Warning** (or **Critical Zombie**) is selected instead of **Status Only**. |
+| **17** | Normal Monitoring and Real-Time Monitoring ping failure details look different in alerts. | **Real-Time Monitoring** confirms outages using a 100-packet fast verification burst (`<5` of `100` replies), while **Normal Monitoring** uses the configured probe count plus 2 confirmation pings. | Expected behaviour — each alert displays the confirmation method that matches the device's configured monitoring mode. |
 | **18** | Reminders are not sent although an interval is set, or are sent less often than set. | Reminders are checked each time the device is checked again; an **Acknowledged** incident never sends reminders; **0** disables them; the maximum may have been reached. | Check **Settings → Alert Policies** and the incident status. With a 5-minute Normal cycle, a 1-minute reminder interval is sent about every 5 minutes. |
 | **19** | Two coordinators appear for one computer (for example `BRANCH-PC` and `BRANCH`). | The computer is known by its DNS alias and its own name. | It is the same coordinator and is counted once in consensus. Use one name in **Probe Server** assignments. |
 

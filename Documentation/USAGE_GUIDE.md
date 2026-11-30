@@ -172,7 +172,7 @@ The central table displays real-time presence indicators with standardized color
 - **Column Title Filtering**: Double-click any column title or right-click and select **Filter by [Column]...** to open a column filter window. Choose from multiple match modes (Contains, Equals, Starts With, Does Not Contain, Blanks / Empty Only, Non-Empty Only) or click on any of the fleet value suggestion pills to filter records instantly.
 - **Active Filter Indicators & Summary**: Columns with active filters display a search indicator icon (`🔍`). When any filter is active, an interactive floating filter pill appears on the action bar indicating active counts. Click the pill to review or remove individual filters, or click the **✕** button to immediately clear all filters and restore the default view.
 - **Column Visibility Checklist**: Click the **👁️ Columns** button on the toolbar or right-click any column title and select **Column Visibility...** to toggle individual columns on or off using checkable items. Quick actions allow showing all columns or resetting back to the default layout with a single click.
-- **Per-User Layout Persistence**: Your customized column visibility preferences are automatically saved per user across sessions, ensuring your preferred view is preserved on every launch while filter criteria reset cleanly.
+- **Per-User Layout & Filter Persistence**: Both your customized column visibility preferences and active column filters are automatically saved per user across sessions, ensuring your preferred layout and filtered view remain active when you close and reopen the application until you clear them.
 
 ---
 
